@@ -1,0 +1,8 @@
+[PASS] CHECK 1  agent used MCP tools rather than its own memory
+       4 tool call(s): ['search_documents', 'search_documents', 'read_document', 'read_document']
+[PASS] CHECK 2  every digest the agent saw re-hashes to a file on disk
+       1 distinct digest(s) in tool output; matched: ['refund_policy.md']
+[PASS] CHECK 3  every citation resolves to a real line the agent was shown
+       refund_policy.md:13 -> '**19 calendar days** of delivery. The window is measured from the carr' (in tool output); refund_policy.md:18 -> 'Opened units are subject to a restocking fee of **8.5%** of the item p' (in tool output)
+[PASS] CHECK 4  load-bearing numbers appear verbatim in the source document
+       '19': in answer=True, in refund_policy.md at line(s) [13]; '8.5': in answer=True, in refund_policy.md at line(s) [18]

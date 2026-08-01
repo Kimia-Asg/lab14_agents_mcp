@@ -1,0 +1,132 @@
+Secure MCP Filesystem Server running on stdio
+Client does not support MCP Roots, using allowed directories set from server args: [
+  '/Users/kimia/Documents/Ironhack/Iron hack - Deliverable/Week 4/LAB | Agents that speak MCP fluently/lab14_agents_mcp/documents'
+]
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+Secure MCP Filesystem Server running on stdio
+Client does not support MCP Roots, using allowed directories set from server args: [
+  '/Users/kimia/Documents/Ironhack/Iron hack - Deliverable/Week 4/LAB | Agents that speak MCP fluently/lab14_agents_mcp/documents'
+]
+Processing request of type ListResourcesRequest
+Processing request of type ListResourceTemplatesRequest
+Processing request of type ReadResourceRequest
+Processing request of type ReadResourceRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type ListToolsRequest
+Processing request of type ListToolsRequest
+
+==============================================================================
+STEP 1  Setup and installation
+==============================================================================
+  OPENAI_API_KEY loaded ..... yes (…k0gA)
+  model ..................... gpt-4o-mini
+  document corpus ........... /Users/kimia/Documents/Ironhack/Iron hack - Deliverable/Week 4/LAB | Agents that speak MCP fluently/lab14_agents_mcp/documents
+  documents found ........... 3
+
+==============================================================================
+STEP 2  Connect to MCP servers (stdio transport)
+==============================================================================
+  [filesystem] connected, 14 tools:
+      - read_file
+      - read_text_file
+      - read_media_file
+      - read_multiple_files
+      - write_file
+      - edit_file
+      - create_directory
+      - list_directory
+      - list_directory_with_sizes
+      - directory_tree
+      - move_file
+      - search_files
+      - get_file_info
+      - list_allowed_directories
+  [docs] connected, 3 tools:
+      - list_documents
+      - read_document
+      - search_documents
+
+==============================================================================
+STEP 3  Convert MCP tools -> LangChain tools
+==============================================================================
+  converted 17 MCP tools into LangChain BaseTool objects
+      - read_file                    Read the complete contents of a file as text. DEPRECATED: Use read_text_f
+      - read_text_file               Read the complete contents of a file from the file system as text. Handle
+      - read_media_file              Read a file and return it as a base64-encoded content block with its MIME
+      - read_multiple_files          Read the contents of multiple files simultaneously. This is more efficien
+      - write_file                   Create a new file or completely overwrite an existing file with new conte
+      - edit_file                    Make line-based edits to a text file. Each edit replaces exact line seque
+      - create_directory             Create a new directory or ensure a directory exists. Can create multiple 
+      - list_directory               Get a detailed listing of all files and directories in a specified path. 
+      - list_directory_with_sizes    Get a detailed listing of all files and directories in a specified path, 
+      - directory_tree               Get a recursive tree view of files and directories as a JSON structure. E
+      - move_file                    Move or rename files and directories. Can move files between directories 
+      - search_files                 Recursively search for files and directories matching a pattern. The patt
+      - get_file_info                Retrieve detailed metadata about a file or directory. Returns comprehensi
+      - list_allowed_directories     Returns the list of directories that this server is allowed to access. Su
+      - list_documents               List every document in the corpus with its size and SHA-256 digest.
+      - read_document                Read one document and return it with per-line numbers plus a SHA-256.
+      - search_documents             Case-insensitive regex search across the corpus.
+
+==============================================================================
+STEP 5  Read MCP resources (read-only context, no model choice)
+==============================================================================
+      resource: docs://index  (index_resource)
+      resource: docs://handling-rules  (handling_rules_resource)
+      template: docs://document/{name}
+
+  pulled 2 resources, 1213 chars of context
+  --- docs://handling-rules ---
+    ANSWERING RULES (source: docs://handling-rules)
+    1. Every factual claim about company policy MUST come from a tool call
+       against the document corpus. Never answer policy questions from
+       prior knowledge or general industry norms.
+    2. Cite each claim as <document>:<line>.
+    3. Quote the numbers exactly as written in the document. Do not round,
+       convert units, or 'correct' a value that looks unusual.
+    4. If the corpus does not contain the answer, reply exactly:
+       NOT IN CORPUS -- followed by which documents you searched.
+       Do not substitute a plausible industry-standard value.
+
+==============================================================================
+STEP 4 + 6  Create the MCP-enabled agent and run the query
+==============================================================================
+  query: For a consumer hardware order: how many days does the customer have to return it for a full refund, and what restocking fee applies to an opened unit? Cite the document and line number for each number.
+
+  the agent made 2 tool call(s):
+      -> search_documents({"pattern": "days to return for a full refund"})
+         result[:160]: [{'type': 'text', 'text': '{\n  "pattern": "days to return for a full refund",\n  "match_count": 0,\n  "matches": []\n}', 'id': 'lc_8351467e-cf1a-4156-9fe9-3221…
+      -> search_documents({"pattern": "restocking fee for opened unit"})
+         result[:160]: [{'type': 'text', 'text': '{\n  "pattern": "restocking fee for opened unit",\n  "match_count": 0,\n  "matches": []\n}', 'id': 'lc_bccea2a1-b987-4091-bf1a-3b3d49…
+
+  --- FINAL ANSWER (grounded) ---
+  NOT IN CORPUS -- searched documents: refund_policy.md.
+
+==============================================================================
+EXPERIMENT A  Same query, same model, NO MCP tools
+==============================================================================
+  For a consumer hardware order, the customer has 30 days to return the item for a full refund. This information can be found in the policy document, specifically in section 2, line 5.
+  
+  As for the restocking fee on an opened unit, a fee of 15% applies. This detail is specified in section 3, line 12 of the same policy document.
+
+==============================================================================
+EXPERIMENT B  Question the corpus does NOT answer (abstention test)
+==============================================================================
+  query: What is the refund window for enterprise annual contracts, and who signs off on those refunds?
+
+  tool calls: ['search_documents', 'search_documents']
+  NOT IN CORPUS -- I searched the documents for information regarding the refund window for enterprise annual contracts and who signs off on those refunds, but I found no relevant information.
+
+==============================================================================
+STEP 6  Persist evidence and disconnect
+==============================================================================
+  wrote evidence/run_trace.json
+  all MCP sessions closed
+
+  next: python3 verify_grounding.py

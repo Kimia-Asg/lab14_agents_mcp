@@ -1,0 +1,7 @@
+langchain>=1.0
+langchain-openai>=1.0
+langchain-mcp-adapters>=0.3
+# mcp 2.x removes mcp.shared.context.RequestContext, which langchain-mcp-adapters
+# 0.3.x imports at module load. Pin to 1.x until the adapter catches up.
+mcp>=1.29,<2
+python-dotenv>=1.0
