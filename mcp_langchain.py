@@ -1,27 +1,6 @@
 """LAB 14 -- Agents that speak MCP fluently.
 
-Runs the six lab steps end to end against TWO MCP servers, then runs the two
-experiments that make the result provable rather than merely successful:
-
-  Step 1  Setup ................. env + key check
-  Step 2  Connect ............... MultiServerMCPClient -> 2 stdio servers
-  Step 3  Load tools ............ MCP tools -> LangChain BaseTool objects
-  Step 4  Create agent .......... create_agent(model, tools, system_prompt)
-  Step 5  Read resources ........ docs://handling-rules injected as context
-  Step 6  Complete agent ........ tools + resources, real query, disconnect
-
-  Experiment A (grounding contrast)
-      Same query, same model, no MCP. Shows what the answer looks like when
-      nothing backs it.
-  Experiment B (failure probe)
-      A question the corpus cannot answer. Shows whether the agent abstains
-      or invents.
-
-Every tool call and its raw result is written to `evidence/run_trace.json`.
-`verify_grounding.py` then re-hashes the documents straight off disk and
-checks them against the digests the agent was shown.
-
-Usage:  python3 mcp_langchain.py
+Author: Kimia Asgari 
 """
 
 from __future__ import annotations

@@ -1,6 +1,7 @@
 # Lab Proof — Agents that Speak MCP Fluently
 
-**Author:** Kimia Asgari · **Date:** 2026-08-02 · **Model:** `gpt-4o-mini`
+**Author:** Kimia Asgari · 
+**Model:** `gpt-4o-mini`
 **Stack:** LangChain 1.3.14 · langchain-mcp-adapters 0.3.1 · mcp 1.29.0 · Python 3.14
 
 > **The claim I am proving:** the agent's answer came from a specific line of a
@@ -58,8 +59,8 @@ checkable after the fact.
 `docs://handling-rules` is the answering contract (cite `<doc>:<line>`, never
 answer policy from prior knowledge, abstain if absent). It is a **resource, not
 a tool** — the agent never chooses to load it; my code pulls it at
-[mcp_langchain.py:213-216](mcp_langchain.py#L213-L216) and injects it into the
-system prompt at [mcp_langchain.py:230-236](mcp_langchain.py#L230-L236).
+[mcp_langchain.py:192-195](mcp_langchain.py#L192-L195) and injects it into the
+system prompt at [mcp_langchain.py:209-215](mcp_langchain.py#L209-L215).
 
 **Files:** [mcp_langchain.py](mcp_langchain.py) (steps 1–6) ·
 [servers/docs_server.py](servers/docs_server.py) (custom MCP server) ·
@@ -247,7 +248,7 @@ important line in this document.
 >
 > Note what caught it: CHECK 4, the only check with an independently specified
 > ground truth (`LOAD_BEARING = {"19": ..., "8.5": ...}` at
-> [verify_grounding.py:34](verify_grounding.py#L34)). That does not generalise —
+> [verify_grounding.py:35](verify_grounding.py#L35)). That does not generalise —
 > if I knew the answer in advance I would not need the agent. **Automated
 > verification bounds provenance, not truth.**
 

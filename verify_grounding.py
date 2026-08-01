@@ -1,4 +1,5 @@
 """Independently verify that the agent's answer is grounded.
+Author: Kimia Asgari 
 
 Reads `evidence/run_trace.json` and checks four things WITHOUT the LLM, without
 MCP, and without trusting anything the agent said:
